@@ -3,6 +3,9 @@ import * as React from 'react'
 import { render } from '@react-email/render'
 import { TEMPLATES } from './registry'
 
+const SUPABASE_URL = "https://rvmtohtkalgufypxvgsw.supabase.co"
+const SUPABASE_KEY = "sb_publishable_c87-neqszlf4pUZ6kJC-2g__YOzqBS" // paste your full publishable key
+
 export async function sendTemplateEmail(
   templateName: string,
   to: string,
@@ -20,14 +23,11 @@ export async function sendTemplateEmail(
     ? template.subject(templateData)
     : template.subject
 
-  const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL
-  const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY
-
-  const res = await fetch(`${supabaseUrl}/functions/v1/send-email`, {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/send-email`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${supabaseKey}`,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
     },
     body: JSON.stringify({ to: recipient, subject, html, text }),
   })
