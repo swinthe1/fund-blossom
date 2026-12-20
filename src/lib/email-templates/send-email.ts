@@ -4,7 +4,7 @@ import { render } from '@react-email/render'
 import { TEMPLATES } from './registry'
 
 const SUPABASE_URL = "https://rvmtohtkalgufypxvgsw.supabase.co"
-const SUPABASE_KEY = "sb_publishable_c87-neqszlf4pUZ6kJC-2g__YOzqBS" // paste your full publishable key
+const SUPABASE_KEY = "sb_publishable_c87-neqszlF4pUZ6kJC-2g__YOzqlBS" // paste your full publishable key
 
 export async function sendTemplateEmail(
   templateName: string,
